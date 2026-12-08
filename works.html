@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="معرض نماذج ومشاريع مرتضى في تصميم وتطوير مواقع الويب.">
+  <title>الأعمال | مرتضى</title>
+  <link rel="icon" type="image/png" href="images1/king%20lion.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="مرتضى، الصفحة الرئيسية"><span class="brand-mark">م</span><span>مرتضى<span class="brand-dot">.</span></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="about.html">تفاصيل عني</a><a href="services.html">الخدمات</a><a class="active" aria-current="page" href="works.html">الأعمال</a><a href="lyrics.html">الموسيقى</a><a class="nav-contact" href="contact.html">تواصل معي <span aria-hidden="true">↙</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero container">
+      <div class="page-heading">
+        <p class="eyebrow">معرض الأعمال</p>
+        <h1>كل مشروع،<br><span class="highlight-text">حكاية مختلفة.</span></h1>
+        <p>مجموعة من الأفكار البصرية التي ألهمتني. هذه النماذج تعرض اتجاهات تصميمية لمجالات متنوعة.</p>
+      </div>
+    </section>
+    <section class="page-content container">
+      <section class="media-uploader" aria-labelledby="uploader-title">
+        <div class="uploader-copy">
+          <p class="eyebrow">معرضك الشخصي</p>
+          <h2 id="uploader-title">أضف صوراً وفيديوهات</h2>
+          <p>اختر عدة ملفات، وستظهر فوراً في المعرض وتحفظ داخل هذا المتصفح.</p>
+        </div>
+        <label class="upload-button" for="media-file">
+          <span aria-hidden="true">＋</span>
+          إضافة ملفات
+        </label>
+        <input class="visually-hidden" id="media-file" type="file" accept="image/*,video/*" multiple>
+      </section>
+
+      <div class="portfolio-grid">
+        <article class="portfolio-item"><img src="images/bugate%20small.jpg" alt="سيارة رياضية زرقاء لمعرض سيارات" loading="lazy"><div class="portfolio-info"><div><h2>معرض السيارات</h2><p>صفحة عرض • سيارات وأسلوب حياة</p></div><span aria-hidden="true">↗</span></div></article>
+        <article class="portfolio-item"><img src="images/man.jpg" alt="شخصية مرسومة بأسلوب البكسل" loading="lazy"><div class="portfolio-info"><div><h2>شخصية مرسومة</h2><p>تصميم بصري • شخصية رقمية</p></div><span aria-hidden="true">↗</span></div></article>
+        <article class="portfolio-item"><img src="images1/food.jpg" alt="وجبة إفطار صحية لموقع مطعم" loading="lazy"><div class="portfolio-info"><div><h2>مذاق — موقع مطعم</h2><p>تصميم واجهة • مطاعم وأطعمة</p></div><span aria-hidden="true">↗</span></div></article>
+        <article class="portfolio-item"><img src="images1/salad.jpg" alt="طبق سلطة طازجة لمشروع مطعم" loading="lazy"><div class="portfolio-info"><div><h2>قائمة طعام طازجة</h2><p>تصميم محتوى • أطعمة صحية</p></div><span aria-hidden="true">↗</span></div></article>
+      </div>
+
+      <section class="media-section" id="uploaded-media-section" hidden>
+        <div class="section-heading media-heading">
+          <div><p class="eyebrow">ملفاتك المضافة</p><h2>المعرض الشخصي</h2></div>
+          <button class="clear-media" id="clear-media" type="button">حذف الكل</button>
+        </div>
+        <div class="uploaded-grid" id="uploaded-grid"></div>
+      </section>
+
+      <section class="media-section">
+        <h2>لقطات متحركة</h2>
+        <div class="video-grid">
+          <div class="video-card"><video controls preload="metadata" poster="images/bugate%20small.jpg"><source src="nurmal.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video><p>مشهد متحرك — المقطع الأول</p></div>
+          <div class="video-card"><video controls preload="metadata" poster="images/bugate%20small.jpg"><source src="nurmal1.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video><p>مشهد متحرك — المقطع الثاني</p></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">م</span><span>مرتضى<span class="brand-dot">.</span></span></a><p>تصميم بعناية، وكود بكل شغف.</p><span>BRO MURTADHA</span></footer>
+  <script>
+    const mediaInput = document.getElementById("media-file");
+    const uploadedGrid = document.getElementById("uploaded-grid");
+    const uploadedSection = document.getElementById("uploaded-media-section");
+    const clearMediaButton = document.getElementById("clear-media");
+    let mediaDb;
+    let objectUrls = [];
+
+    function openMediaDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("MurtadhaMediaGallery", 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("media")) {
+            db.createObjectStore("media", { keyPath: "id", autoIncrement: true });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function getAllMedia() {
+      return new Promise((resolve, reject) => {
+        const request = mediaDb.transaction("media", "readonly").objectStore("media").getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function storeMedia(file) {
+      return new Promise((resolve, reject) => {
+        const record = {
+          name: file.name,
+          type: file.type,
+          size: file.size,
+          addedAt: Date.now(),
+          blob: file
+        };
+        const request = mediaDb.transaction("media", "readwrite").objectStore("media").add(record);
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function deleteMedia(id) {
+      return new Promise((resolve, reject) => {
+        const request = mediaDb.transaction("media", "readwrite").objectStore("media").delete(id);
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function clearMedia() {
+      return new Promise((resolve, reject) => {
+        const request = mediaDb.transaction("media", "readwrite").objectStore("media").clear();
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function releaseObjectUrls() {
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+      objectUrls = [];
+    }
+
+    async function renderMedia() {
+      releaseObjectUrls();
+      uploadedGrid.replaceChildren();
+      const mediaItems = await getAllMedia();
+      uploadedSection.hidden = mediaItems.length === 0;
+
+      mediaItems.sort((a, b) => b.addedAt - a.addedAt).forEach((item) => {
+        const url = URL.createObjectURL(item.blob);
+        objectUrls.push(url);
+
+        const card = document.createElement("article");
+        card.className = "uploaded-card";
+
+        const preview = document.createElement(item.type.startsWith("video/") ? "video" : "img");
+        if (item.type.startsWith("video/")) {
+          preview.src = url;
+          preview.controls = true;
+          preview.preload = "metadata";
+          preview.playsInline = true;
+        } else {
+          preview.src = url;
+          preview.alt = item.name;
+          preview.loading = "lazy";
+        }
+
+        const info = document.createElement("div");
+        info.className = "uploaded-info";
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+        const meta = document.createElement("small");
+        meta.textContent = item.type.startsWith("video/") ? "فيديو" : "صورة";
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-media";
+        removeButton.textContent = "حذف";
+        removeButton.addEventListener("click", async () => {
+          await deleteMedia(item.id);
+          renderMedia();
+        });
+
+        info.append(name, meta);
+        card.append(preview, info, removeButton);
+        uploadedGrid.append(card);
+      });
+    }
+
+    mediaInput.addEventListener("change", async () => {
+      const files = Array.from(mediaInput.files).filter((file) =>
+        file.type.startsWith("image/") || file.type.startsWith("video/")
+      );
+      if (!files.length) return;
+
+      mediaInput.disabled = true;
+      for (const file of files) {
+        await storeMedia(file);
+      }
+      mediaInput.disabled = false;
+      mediaInput.value = "";
+      renderMedia();
+    });
+
+    clearMediaButton.addEventListener("click", async () => {
+      if (window.confirm("هل تريد حذف جميع الصور والفيديوهات المضافة؟")) {
+        await clearMedia();
+        renderMedia();
+      }
+    });
+
+    openMediaDatabase()
+      .then((db) => {
+        mediaDb = db;
+        renderMedia();
+      })
+      .catch((error) => {
+        console.error("تعذر فتح معرض الوسائط:", error);
+        alert("تعذر حفظ الملفات في هذا المتصفح.");
+      });
+
+    window.addEventListener("beforeunload", releaseObjectUrls);
+  </script>
+</body>
+</html>

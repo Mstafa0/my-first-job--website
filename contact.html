@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تواصل مع مرتضى لمناقشة مشروع تصميم أو تطوير موقعك.">
+  <title>تواصل معي | مرتضى</title>
+  <link rel="icon" type="image/png" href="images1/king%20lion.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="مرتضى، الصفحة الرئيسية"><span class="brand-mark">م</span><span>مرتضى<span class="brand-dot">.</span></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="about.html">تفاصيل عني</a><a href="services.html">الخدمات</a><a href="works.html">الأعمال</a><a href="lyrics.html">الموسيقى</a><a class="nav-contact active" aria-current="page" href="contact.html">تواصل معي <span aria-hidden="true">↙</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero container">
+      <div class="page-heading">
+        <p class="eyebrow">يسعدني أسمع منك</p>
+        <h1>عندك فكرة؟<br><span class="highlight-text">خلّينا نحكي عنها.</span></h1>
+        <p>اكتب لي نبذة عن مشروعك، وسأكون سعيداً بمناقشة الخطوة المناسبة معك.</p>
+      </div>
+    </section>
+    <section class="page-content container">
+      <div class="contact-layout">
+        <aside class="contact-panel">
+          <h2>رسالتك تبدأ هنا</h2>
+          <p>املأ التفاصيل، وسيفتح جهازك تطبيق البريد برسالة جاهزة للإرسال.</p>
+          <a class="contact-detail" href="mailto:hello@example.com"><small>البريد الإلكتروني</small><strong>hello@example.com</strong></a>
+          <div class="contact-detail"><small>ملاحظة إعداد</small><p class="contact-setup-note">استبدل hello@example.com ببريدك قبل نشر الموقع.</p></div>
+        </aside>
+        <form class="contact-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+          <div class="form-field"><label for="name">الاسم</label><input id="name" name="الاسم" type="text" autocomplete="name" placeholder="اسمك" required></div>
+          <div class="form-field"><label for="email">بريدك الإلكتروني</label><input id="email" name="البريد الإلكتروني" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+          <div class="form-field full"><label for="topic">نوع المشروع</label><select id="topic" name="نوع المشروع" required><option value="" selected disabled>اختر نوع المشروع</option><option>تصميم موقع جديد</option><option>تطوير موقع موجود</option><option>صفحة هبوط</option><option>استفسار آخر</option></select></div>
+          <div class="form-field full"><label for="message">حدثني عن فكرتك</label><textarea id="message" name="الرسالة" placeholder="ما الذي ترغب في بنائه؟" required></textarea></div>
+          <button class="button button-primary" type="submit">إنشاء رسالة بريد <span aria-hidden="true">↙</span></button>
+          <p class="form-hint">هذا الموقع ثابت؛ إرسال النموذج يعتمد على إعداد تطبيق البريد في جهازك.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">م</span><span>مرتضى<span class="brand-dot">.</span></span></a><p>تصميم بعناية، وكود بكل شغف.</p><span>BRO MURTADHA</span></footer>
+</body>
+</html>
